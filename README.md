@@ -31,18 +31,14 @@
 
 ## Публікація в GitHub
 
-Проєкт підготовлений для Git. Щоб опублікувати його у власному GitHub-репозиторії:
+У папці вже ініціалізовано локальний Git-репозиторій і створено початковий коміт. Щоб опублікувати його у власному GitHub-репозиторії, створи на GitHub порожній репозиторій (без README та `.gitignore`), а потім виконай у цій папці:
 
 ```bash
-git init
-git add .
-git commit -m "Add UML practical assignments"
-git branch -M main
 git remote add origin https://github.com/USERNAME/REPOSITORY.git
 git push -u origin main
 ```
 
-Заміни `USERNAME` і `REPOSITORY` на адресу свого GitHub-репозиторію. Після публікації скопіюй посилання на репозиторій та додай його у відповідь до Google Форми.
+Заміни `USERNAME` і `REPOSITORY` на свої дані. Якщо ти скопіюєш лише файли проєкту без прихованої папки `.git`, спочатку виконай `git init`, `git add .`, `git commit -m "Add UML practical assignments"` і `git branch -M main`. Після публікації скопіюй посилання на GitHub-репозиторій та додай його у відповідь до Google Форми.
 
 ## Примітки до моделі
 
