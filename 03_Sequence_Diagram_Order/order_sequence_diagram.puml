@@ -1,0 +1,35 @@
+@startuml
+' Завдання 3. Діаграма послідовностей: оформлення замовлення в онлайн-магазині
+skinparam shadowing false
+autonumber
+
+actor "Користувач" as User
+participant "WebApp" as WebApp
+participant "OrderService" as OrderService
+participant "PaymentService" as PaymentService
+participant "EmailService" as EmailService
+
+User -> WebApp : selectProduct(productId)
+User -> WebApp : checkout()
+WebApp -> OrderService : createOrder(userId, cart)
+activate OrderService
+OrderService --> WebApp : orderCreated(orderId, totalAmount)
+deactivate OrderService
+
+WebApp -> PaymentService : processPayment(orderId, totalAmount)
+activate PaymentService
+PaymentService --> WebApp : paymentConfirmed(transactionId)
+deactivate PaymentService
+
+WebApp -> OrderService : confirmOrder(orderId, transactionId)
+activate OrderService
+OrderService --> WebApp : orderConfirmed(orderId)
+deactivate OrderService
+
+WebApp -> EmailService : sendConfirmation(userEmail, orderId)
+activate EmailService
+EmailService --> WebApp : emailQueued(messageId)
+deactivate EmailService
+
+WebApp --> User : showOrderConfirmation(orderId)
+@enduml

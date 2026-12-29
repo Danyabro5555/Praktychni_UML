@@ -1,0 +1,65 @@
+@startuml
+' Завдання 6.2. Class Diagram: основні сутності онлайн-магазину
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+hide empty members
+
+class Customer {
+  - customerId: int
+  - name: String
+  - email: String
+  + addToCart(product: Product): void
+  + placeOrder(): Order
+}
+
+class Product {
+  - productId: int
+  - name: String
+  - price: Decimal
+  + updatePrice(newPrice: Decimal): void
+  + isAvailable(): Boolean
+}
+
+class ShoppingCart {
+  - cartId: int
+  - createdAt: DateTime
+  + addItem(product: Product, quantity: int): void
+  + getTotal(): Decimal
+}
+
+class CartItem {
+  - quantity: int
+  - unitPrice: Decimal
+  + getSubtotal(): Decimal
+}
+
+class Order {
+  - orderId: int
+  - createdAt: DateTime
+  - status: OrderStatus
+  + calculateTotal(): Decimal
+  + confirm(): void
+}
+
+class OrderItem {
+  - quantity: int
+  - unitPrice: Decimal
+  + getSubtotal(): Decimal
+}
+
+class Payment {
+  - paymentId: int
+  - amount: Decimal
+  - status: PaymentStatus
+  + authorize(): Boolean
+  + refund(): void
+}
+
+Customer "1" -- "1" ShoppingCart : має
+ShoppingCart "1" *-- "0..*" CartItem : композиція / містить
+CartItem "0..*" --> "1" Product : посилається на
+Customer "1" -- "0..*" Order : створює
+Order "1" *-- "1..*" OrderItem : композиція / містить
+OrderItem "0..*" --> "1" Product : містить товар
+Order "1" *-- "0..1" Payment : композиція / оплата
+@enduml

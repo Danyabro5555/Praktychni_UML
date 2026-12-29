@@ -1,0 +1,42 @@
+@startuml
+' Завдання 1. Діаграма варіантів використання: бронювання квитків у кінотеатрі
+left to right direction
+skinparam shadowing false
+skinparam packageStyle rectangle
+
+actor "Клієнт" as Client
+actor "Адміністратор" as Admin
+
+rectangle "Система бронювання квитків у кінотеатрі" {
+  usecase "Увійти до системи" as UC_Login
+  usecase "Переглянути сеанси" as UC_ViewSessions
+  usecase "Обрати сеанс" as UC_SelectSession
+  usecase "Забронювати квитки" as UC_Book
+  usecase "Оплатити бронювання" as UC_Pay
+  usecase "Перевірити картку" as UC_CheckCard
+  usecase "Скасувати бронювання" as UC_Cancel
+  usecase "Повернути кошти" as UC_Refund
+  usecase "Застосувати промокод" as UC_Promo
+  usecase "Керувати сеансами" as UC_ManageSessions
+}
+
+Client --> UC_ViewSessions
+Client --> UC_SelectSession
+Client --> UC_Book
+Client --> UC_Pay
+Client --> UC_Cancel
+Client --> UC_Login
+
+Admin --> UC_Login
+Admin --> UC_ManageSessions
+
+UC_Book .> UC_SelectSession : <<include>>
+UC_Pay .> UC_CheckCard : <<include>>
+UC_Refund .> UC_Cancel : <<extend>>
+UC_Promo .> UC_Pay : <<extend>>
+
+note bottom of UC_Refund
+  Повернення коштів виконується,
+  якщо бронювання вже було оплачене.
+end note
+@enduml

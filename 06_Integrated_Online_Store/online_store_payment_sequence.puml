@@ -1,0 +1,48 @@
+@startuml
+' Завдання 6.3. Sequence Diagram: процес оплати замовлення в онлайн-магазині
+skinparam shadowing false
+autonumber
+
+actor "Покупець" as Customer
+participant "WebApp" as WebApp
+participant "OrderService" as OrderService
+participant "PaymentService" as PaymentService
+participant "PaymentGateway" as Gateway
+participant "EmailService" as EmailService
+
+Customer -> WebApp : selectProduct(productId)
+Customer -> WebApp : checkout()
+WebApp -> OrderService : createPendingOrder(customerId, cart)
+activate OrderService
+OrderService --> WebApp : orderCreated(orderId, totalAmount)
+deactivate OrderService
+WebApp --> Customer : showPaymentPage(orderId, totalAmount)
+
+Customer -> WebApp : confirmPayment(paymentToken)
+WebApp -> PaymentService : pay(orderId, totalAmount, paymentToken)
+activate PaymentService
+PaymentService -> Gateway : authorize(totalAmount, paymentToken)
+activate Gateway
+
+alt Платіж успішний
+  Gateway --> PaymentService : approved(transactionId)
+  deactivate Gateway
+  PaymentService --> WebApp : paymentSucceeded(transactionId)
+  deactivate PaymentService
+  WebApp -> OrderService : confirmOrder(orderId, transactionId)
+  activate OrderService
+  OrderService --> WebApp : orderConfirmed(orderId)
+  deactivate OrderService
+  WebApp -> EmailService : sendConfirmation(customerEmail, orderId)
+  activate EmailService
+  EmailService --> WebApp : emailQueued(messageId)
+  deactivate EmailService
+  WebApp --> Customer : showOrderConfirmation(orderId)
+else Платіж відхилено
+  Gateway --> PaymentService : declined(reason)
+  deactivate Gateway
+  PaymentService --> WebApp : paymentFailed(reason)
+  deactivate PaymentService
+  WebApp --> Customer : showPaymentError(reason)
+end
+@enduml

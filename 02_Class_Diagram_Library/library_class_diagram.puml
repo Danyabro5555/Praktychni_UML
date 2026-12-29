@@ -1,0 +1,62 @@
+@startuml
+' Завдання 2. Діаграма класів: система керування бібліотекою
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+hide empty members
+
+class Library {
+  - libraryId: int
+  - name: String
+  + getCatalog(): Catalog
+}
+
+class Catalog {
+  - catalogId: int
+  - title: String
+  + addBook(book: Book): void
+  + searchBook(query: String): List<Book>
+}
+
+class Book {
+  - isbn: String
+  - title: String
+  - author: String
+  + isAvailable(): Boolean
+  + getInfo(): String
+}
+
+class Reader {
+  - readerId: int
+  - fullName: String
+  - email: String
+  + borrowBook(book: Book): Loan
+  + returnBook(loan: Loan): void
+}
+
+class Loan {
+  - loanId: int
+  - issueDate: Date
+  - dueDate: Date
+  + close(): void
+  + isOverdue(): Boolean
+}
+
+class Librarian {
+  - employeeId: int
+  - fullName: String
+  - email: String
+  + registerBook(book: Book): void
+  + manageCatalog(): void
+}
+
+Library "1" *-- "1" Catalog : композиція / володіє
+Catalog "1" o-- "0..*" Book : агрегація / містить
+Reader "1" -- "0..*" Loan : асоціація / оформлює
+Book "1" -- "0..*" Loan : асоціація / видається за
+Librarian "1" -- "0..*" Book : керує каталогом
+
+note bottom
+  Кожен запис Loan пов'язаний рівно з одним Reader
+  та однією Book; читач і книга можуть мати багато записів Loan.
+end note
+@enduml
